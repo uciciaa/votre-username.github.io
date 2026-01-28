@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markus Sautron-Cicia | Étudiant R&T</title>
+    <style>
+        /* ========== RESET ET CONFIGURATION DE BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Variables CSS pour la palette de couleurs bordeaux/rouge vin */
+        :root {
+            --primary-color: #8B1538; /* Rouge bordeaux foncé */
+            --secondary-color: #A91D3A; /* Rouge vin */
+            --accent-color: #C73659; /* Rouge vif */
+            --dark-bg: #1a1a1a; /* Fond sombre */
+            --light-text: #f5f5f5; /* Texte clair */
+            --card-bg: #2a2a2a; /* Fond des cartes */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #2d1b1f 100%);
+            color: var(--light-text);
+            line-height: 1.6;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* ========== CONTENEUR PRINCIPAL ========== */
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ========== EN-TÊTE AVEC LOGO ========== */
+        header {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 10px rgba(139, 21, 56, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            z-index: 100;
+        }
+
+        .header-logo {
+            max-width: 300px;
+            height: auto;
+        }
+
+        .header-info {
+            text-align: right;
+        }
+
+        .header-info h1 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .header-info h2 {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            font-weight: 300;
+        }
+
+        /* ========== NAVIGATION PAR CATÉGORIES ========== */
+        .category-nav {
+            background: var(--card-bg);
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            z-index: 50;
+        }
+
+        .category-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 0;
+        }
+
+        .category-nav li {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .category-nav a {
+            display: block;
+            color: var(--light-text);
+            text-decoration: none;
+            padding: 1.2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            position: relative;
+        }
+
+        .category-nav a:hover {
+            background: rgba(139, 21, 56, 0.2);
+            color: var(--accent-color);
+        }
+
+        .category-nav a.active {
+            background: var(--primary-color);
+            border-bottom-color: var(--accent-color);
+            color: white;
+        }
+
+        /* ========== CONTENU PRINCIPAL ========== */
+        .main-content {
+            flex: 1;
+            overflow: hidden;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Sections cachées par défaut */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== TITRES DE SECTIONS ========== */
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent-color);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary-color), transparent);
+        }
+
+        /* ========== SECTION ACCUEIL ========== */
+        .welcome {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .welcome p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 2rem auto;
+            line-height: 1.8;
+        }
+
+        /* ========== GRILLE DE CARTES ========== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary-color);
+            box-shadow: 0 8px 30px rgba(139, 21, 56, 0.4);
+        }
+
+        .card h3 {
+            color: var(--accent-color);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: #ccc;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .date {
+            display: inline-block;
+            background: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ========== COMPÉTENCES ========== */
+        .skill-category {
+            margin-bottom: 2rem;
+        }
+
+        .skill-category h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        /* ========== SOFT SKILLS ========== */
+        .soft-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .soft-skill-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(139, 21, 56, 0.3);
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .soft-skill-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(139, 21, 56, 0.5);
+        }
+
+        /* ========== SECTION CONTACT ========== */
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            min-width: 280px;
+            text-align: center;
+            border: 2px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 8px 30px rgba(139, 21, 56, 0.4);
+        }
+
+        .contact-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-card a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--accent-color);
+        }
+        /* ========== HOBBIES ========== */
+        .hobbies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .hobby-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .hobby-card:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        .hobby-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .hobby-card p {
+            font-size: 0.9rem;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .header-logo {
+                max-width: 250px;
+            }
+
+            .header-info h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-info {
+                text-align: center;
+                margin-top: 1rem;
+            }
+
+            .category-nav ul {
+                flex-direction: column;
+            }
+
+            .category-nav li {
+                width: 100%;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scrollbar personnalisée */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ========== EN-TÊTE ========== -->
+        <header>
+            <img src="logo.png" alt="Logo IUT et Université de La Réunion" class="header-logo">
+            <div class="header-info">
+                <h1>Markus Sautron-Cicia</h1>
+                <h2>Étudiant en Réseaux & Télécommunications</h2>
+            </div>
+        </header>
+
+        <!-- ========== NAVIGATION PAR CATÉGORIES ========== -->
+        <nav class="category-nav">
+            <ul>
+                <li><a href="#accueil" class="nav-link active" data-section="accueil">Accueil</a></li>
+                <li><a href="#parcours" class="nav-link" data-section="parcours">Parcours</a></li>
+                <li><a href="#experiences" class="nav-link" data-section="experiences">Expériences</a></li>
+                <li><a href="#competences" class="nav-link" data-section="competences">Compétences</a></li>
+                <li><a href="#soft-skills" class="nav-link" data-section="soft-skills">Soft Skills</a></li>
+                <li><a href="#hobbies" class="nav-link" data-section="hobbies">Passions</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- ========== CONTENU PRINCIPAL ========== -->
+        <main class="main-content">
+            <!-- Section Accueil -->
+            <section id="accueil" class="content-section active">
+                <div class="welcome">
+                    <h2>Bienvenue</h2>
+                    <p>Passionné par la technologie et l'informatique, je suis actuellement étudiant en BUT Réseaux & Télécommunications à l'IUT de Saint-Pierre. Mon objectif est de développer mes compétences dans le domaine des réseaux et de contribuer à des projets innovants.</p>
+                    <p>Découvrez mon parcours, mes compétences et mes aspirations professionnelles à travers ce portfolio.</p>
+                </div>
+            </section>
+
+            <!-- Section Parcours -->
+            <section id="parcours" class="content-section">
+                <h2>Parcours Académique</h2>
+                <div class="grid">
+                    <div class="card">
+                        <span class="date">2025 - 2028</span>
+                        <h3>BUT Réseaux & Télécommunications</h3>
+                        <p><strong>IUT de Saint-Pierre</strong></p>
+                        <p>Formation en cours en réseaux informatiques, télécommunications, développement web et cybersécurité.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="date">2022 - 2025</span>
+                        <h3>Baccalauréat STI2D SIN</h3>
+                        <p><strong>Lycée Lislet Geoffroy</strong></p>
+                        <p>Spécialité Systèmes d'Information et Numérique - Formation orientée vers l'informatique et les systèmes numériques.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="date">2021 - 2022</span>
+                        <h3>Seconde Générale</h3>
+                        <p><strong>Lycée Leconte de Lisle</strong></p>
+                        <p>Année de seconde avec orientation vers la filière technologique STI2D.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="date">2018 - 2021</span>
+                        <h3>Collège de Bourbon</h3>
+                        <p>Parcours général avec développement d'une passion pour la technologie et l'informatique.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Expériences -->
+            <section id="experiences" class="content-section">
+                <h2>Expériences Professionnelles</h2>
+                <div class="grid">
+                    <div class="card">
+                        <span class="date">Stage - Collège</span>
+                        <h3>Journaliste Stagiaire</h3>
+                        <p><strong>Antenne Réunion (974)</strong></p>
+                        <p><strong>Missions réalisées :</strong></p>
+                        <ul style="margin-top: 1rem; padding-left: 1.5rem; color: #ccc;">
+                            <li>Reportages sur le terrain avec interviews de personnes</li>
+                            <li>Montage vidéo et audio de contenus journalistiques</li>
+                            <li>Découverte du métier de journaliste et des techniques audiovisuelles</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Compétences -->
+            <section id="competences" class="content-section">
+                <h2>Compétences Techniques</h2>
+
+                <div class="skill-category">
+                    <h3>Développement Web</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>HTML5</span>
+                            <span>Débutant</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 40%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>CSS3</span>
+                            <span>Débutant</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Réseaux & Télécommunications</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Fondamentaux des Réseaux</span>
+                            <span>Débutant</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 35%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Protocoles TCP/IP</span>
+                            <span>En apprentissage</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 25%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Audiovisuel</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Montage Vidéo</span>
+                            <span>Intermédiaire</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Montage Audio</span>
+                            <span>Intermédiaire</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 55%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Soft Skills -->
+            <section id="soft-skills" class="content-section">
+                <h2>Soft Skills</h2>
+                <div class="soft-skills">
+                    <div class="soft-skill-badge">Très Sociable</div>
+                    <div class="soft-skill-badge">Passion pour l'Apprentissage</div>
+                    <div class="soft-skill-badge">Travail en Équipe</div>
+                    <div class="soft-skill-badge">Leadership</div>
+                    <div class="soft-skill-badge">Développement Personnel</div>
+                    <div class="soft-skill-badge">Serviable & Solidaire</div>
+                </div>
+            </section>
+
+            <!-- Section Hobbies -->
+            <section id="hobbies" class="content-section">
+                <h2>Passions & Hobbies</h2>
+                <div class="hobbies">
+                    <div class="hobby-card">
+                        <h3>Sport</h3>
+                        <p>Basketball et Boxe - Disciplines qui développent mon esprit d'équipe et ma détermination.</p>
+                    </div>
+
+                    <div class="hobby-card">
+                        <h3>Technologie</h3>
+                        <p>Passionné par les nouvelles technologies et l'informatique, toujours à l'affût des innovations.</p>
+                    </div>
+
+                    <div class="hobby-card">
+                        <h3>Voyages</h3>
+                        <p>Découvrir de nouveaux horizons et cultures pour élargir ma vision du monde.</p>
+                    </div>
+
+                    <div class="hobby-card">
+                        <h3>Développement Personnel</h3>
+                        <p>Amélioration continue de mes compétences et de ma personnalité.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Contact -->
+            <section id="contact" class="content-section">
+                <h2>Me Contacter</h2>
+                <div class="welcome">
+                    <p>Vous souhaitez échanger sur un projet ou simplement discuter ?</p>
+                    <p>N'hésitez pas à me contacter !</p>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <h3>Email</h3>
+                        <a href="mailto:m.sautron--cicia@rt-iut.re">m.sautron--cicia@rt-iut.re</a>
+                    </div>
+                    <div class="contact-card">
+                        <h3>Téléphone</h3>
+                        <a href="tel:+262692084721">+262 692 08 47 21</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // Gestion de la navigation entre les sections
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.content-section');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Retire la classe active de tous les liens
+                navLinks.forEach(l => l.classList.remove('active'));
+                
+                // Ajoute la classe active au lien cliqué
+                link.classList.add('active');
+                
+                // Cache toutes les sections
+                sections.forEach(section => section.classList.remove('active'));
+                
+                // Affiche la section correspondante
+                const targetSection = link.getAttribute('data-section');
+                document.getElementById(targetSection).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
